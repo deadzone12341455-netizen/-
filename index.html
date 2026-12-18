@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Меню суші-бару</title>
+<meta name="claude:search" content="Мобільне меню суші-бару українською: фірмові, запечені, смажені та макі роли, набори, піца, сети, локшина WOK, салати, супи, закуски й соуси. Кожна страва зі складом, вагою та ціною в гривнях. Є швидкі вкладки по розділах, темне оформлення. Подібне до QR-меню кафе чи доставки.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: one dark column of sections. Each section opens with a full-width orange band,
+     dishes sit in a two-column list on wide screens, one column on a phone.
+     A sticky bar holds search and section tabs. */
+  :root {
+    --bg: #0b0b0c;
+    --surface: #161617;
+    --line: #2b2b2e;
+    --fg: #f3f0ea;
+    --muted: #aaa59d;
+    --band: #d83c12;
+    --band-2: #b92d0a;
+    --name: #f7c92b;
+    --leaf: #1f5d2d;
+    --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.45;
+    padding-block: 0 40px;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 10; background: var(--bg);
+  }
+  .wrap {
+    max-width: 1100px; margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .hero { padding-block: 28px 18px; }
+  .eyebrow {
+    margin: 0 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 14px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--name);
+  }
+  h1 {
+    margin: 0; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(40px, 11vw, 72px); line-height: 1; letter-spacing: .02em; text-wrap: balance;
+  }
+  .sub { margin: 10px 0 0; color: var(--muted); }
+
+  .bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .bar .wrap { padding-block: 10px 0; }
+  .search {
+    width: 100%; padding: 11px 14px; font: inherit; font-size: 16px; color: var(--fg);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .search::placeholder { color: var(--muted); }
+  .search:focus-visible, .chip:focus-visible { outline: 2px solid var(--name); outline-offset: 2px; }
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding-block: 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; font-family: var(--font-display); font-weight: 600; font-size: 14px;
+    letter-spacing: 0; color: var(--fg);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--muted); }
+  .chip[aria-current="true"] { background: var(--band); border-color: var(--band); color: #fff; }
+
+  .sec { scroll-margin-top: var(--hh, 120px); margin-top: 28px; }
+  .band { background: linear-gradient(180deg, var(--band), var(--band-2)); }
+  .band h2 {
+    margin: 0; padding-block: 12px; text-align: center; color: #fff;
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(22px, 5.5vw, 32px); letter-spacing: .05em; line-height: 1.15;
+  }
+  .grp { padding-top: 18px; }
+  .gt {
+    margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--fg);
+  }
+  .gnote { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+
+  .items {
+    display: grid; column-gap: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  .item { padding-block: 14px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; min-width: 0; }
+  .ph {
+    margin-bottom: 12px; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden;
+    background: #000; border-radius: 12px; display: grid; place-items: center;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .txt { flex: 1; min-width: 0; }
+  .name {
+    margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 17px;
+    line-height: 1.25; letter-spacing: 0; color: var(--name);
+    overflow-wrap: anywhere;
+  }
+  .tag {
+    display: inline; vertical-align: 1px; margin-left: 8px;
+    font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .04em;
+    color: #ff7a4d;
+  }
+  .tag.hot { color: #ff9b73; }
+  .ing { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+  .wt {
+    display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .price { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .price b {
+    display: inline-block; padding: 4px 12px 4px 13px; color: #fff; background: var(--leaf);
+    border-radius: 18px 4px 18px 4px; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.25; letter-spacing: -.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .price b small { margin-left: 3px; font-size: 12px; font-weight: 500; letter-spacing: .04em; }
+  .price s {
+    color: var(--muted); font-family: var(--font-display); font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .empty { padding: 48px 0; text-align: center; color: var(--muted); }
+  .foot { margin-top: 36px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Суші · Піца · Локшина WOK</p>
+    <h1>Меню</h1>
+    
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <nav class="tabs" id="tabs" aria-label="Розділи меню"></nav>
+  </div>
+</div>
+
+<main id="menu"></main>
+<p class="empty" id="none" hidden>Нічого не знайдено. Спробуйте інше слово.</p>
+
+
+<script>
+/* Дані меню. Щоб змінити ціну чи вагу, правте відповідний рядок.
+   Позиція: [назва, склад, вага, ціна, стара ціна (або 0), мітка ("new" | "hot" | "")]
+   У складі "|" починає новий рядок. */
+const MENU = [
+ { id: "firmovi", t: "Фірмові роли", g: [{ items: [
+  ["Гейша", "Крем сир, креветка в клярі, лосось, авокадо, майонез Hellmann's, соус унагі, масаго", "300 г", 249, 0, "new"],
+  ["Тунець спайсі", "Крем сир, ікра масаго, огірок, креветка, тунець, гострий соус, майонез Hellmann's, зелена цибуля", "320 г", 234, 0, "new"],
+  ["Філадельфія з копч. лососем", "Копчений лосось, огірок, крем-сир", "265 г", 264, 0, ""],
+  ["Окінава спешл", "Тунець, сніжний краб, огірок, креветка в клярі, цибуля зелена, соус кисло-солодкий, соус спайс, ікра масаго", "330 г", 274, 0, ""],
+  ["Кіото лайт", "Креветка в клярі, огірок, сніжний краб, крем сир, авокадо, майонез, ікра лососева", "300 г", 264, 0, ""],
+  ["Red Hat", "Крем-сир, лосось, тунець, огірок, ікра масаго", "240 г", 254, 0, ""],
+  ["Футомакі вершковий лосось", "Лосось, крем-сир, айсберг, авокадо", "220 г", 234, 0, ""],
+  ["Червоний дракон", "Лосось, крем-сир, креветка в клярі, огірок", "290 г", 276, 0, ""],
+  ["Каліфорнія з лососем в кунжуті", "Лосось, кунжут, огірок, авокадо, крем-сир", "225 г", 219, 0, ""],
+  ["Каліфорнія LUX", "Лосось, крем-сир, креветка, манго, ікра масаго", "260 г", 249, 0, ""],
+  ["Філадельфія з вугром", "Вугор, огірок, кунжут, крем-сир, соус унагі", "260 г", 269, 0, ""],
+  ["Філа LUX", "Лосось, крем-сир, огірок, ікра масаго, японський майонез, унагі соус", "370 г", 282, 0, ""],
+  ["Катана", "Вугор, лосось, огірок, крем-сир, ікра лососева, кунжут, унагі соус", "345 г", 274, 0, ""],
+  ["Каліфорнія з лососем в ікрі", "Лосось, ікра масаго, огірок, авокадо, крем-сир", "235 г", 234, 0, ""],
+  ["Манго-сяке", "Крем сир, манго, креветка, лосось, соус кисло-солодкий, соус унагі", "340 г", 259, 0, "new"],
+  ["Дракон", "Крем сир, креветка в клярі, огірок, вугор, авокадо, соус кисло-солодкий, ікра масаго", "280 г", 229, 0, "new"],
+  ["Філадельфія з лососем", "Лосось, ікра лососева, крем-сир", "270 г", 279, 0, ""],
+  ["Сьогун", "Лосось, вугор, креветка, ікра лососева, крем-сир, манго, майонез, зелена цибуля", "300 г", 301, 0, ""],
+  ["Кумамото", "Вугор, лосось, крем-сир, креветка в клярі, авокадо, ікра масаго, унагі соус, кунжут, японський майонез", "325 г", 291, 0, ""],
+  ["Грімм", "Лосось, тигрова креветка, огірок, крем-сир, ікра масаго", "250 г", 254, 0, ""],
+  ["Філадельфія з креветкою", "Крем сир, ікра масаго, яблуко, креветка, соус манго", "290 г", 279, 0, ""],
+  ["Салмон мікс", "Лосось, соус спайс, ікра масаго, огірок, крем-сир, кунжут", "255 г", 249, 0, ""],
+  ["Золотий дракон", "Вугор, крем-сир, огірок, креветка в клярі, унагі соус", "290 г", 283, 0, ""],
+  ["Каліфорнія з креветкою в ікрі", "Креветка тигрова, огірок, ікра масаго, авокадо, крем-сир", "235 г", 234, 0, ""],
+  ["Токіо", "Креветка, лосось, ікра масаго, соус спайс, хіяші, огірок, цибуля зелена, унагі соус", "330 г", 284, 0, ""],
+  ["Ф'южин рол", "Тунець, лосось, огірок, цибуля зелена, крем сир, ікра масаго", "300 г", 262, 0, ""]
+ ]}]},
+ { id: "zapecheni", t: "Запечені роли", g: [{ items: [
+  ["Запечений з креветкою", "Масаго, авокадо, крем сир, манго, креветка, сирна шапка, соус унагі", "325 г", 259, 0, "new"],
+  ["Запечений спайсі лосось і краб", "Крем сир, японський омлет, сніжний краб, огірок, лосось, сирна шапка, гострий соус, зелена цибуля, унагі соус", "375 г", 239, 0, "new"],
+  ["Капрол з лососем і крабом", "Лосось, сніжний краб, огірок, ікра масаго, крем-сир, соус унагі, кунжут, сирна шапочка, майонез", "420 г", 281, 0, ""],
+  ["Капрол з вугром", "Вугор, японський омлет, огірок, цибуля зелена, соус унагі, кунжут, майонез, сирна шапочка", "390 г", 279, 0, ""],
+  ["Когета з лососем та манго", "Креветка, сніжний краб, лосось, ікра масаго, манго, унагі соус, майонез, кисло-солодкий соус", "320 г", 282, 0, ""],
+  ["Когета з лососем та крабом", "Сніжний краб, лосось, огірок, лист салату, солодкий перець, ікра масаго, унагі соус", "290 г", 266, 0, ""],
+  ["Кентуккі", "Креветка в клярі, лосось, крем-сир, соус унагі, кунжут", "270 г", 256, 0, ""],
+  ["Капрол з окунем та сніжним крабом", "Окунь копчений, сніжний краб, авокадо, крем-сир, сирна шапка, майонез, унагі соус, кунжут", "380 г", 265, 0, ""],
+  ["Імперія", "Креветка в клярі, крем сир, авокадо, сніжний краб, лосось, майонез, ікра масаго", "320 г", 301, 0, ""],
+  ["Запечений з окунем та лососем", "Окунь копчений, копчений лосось, авокадо, ікра масаго, сирна шапочка, крем-сир, майонез, кисло-солодкий соус", "340 г", 291, 0, ""]
+ ]}]},
+ { id: "smazheni", t: "Смажені роли", g: [{ items: [
+  ["Кані фурай", "Сніжний краб, ікра масаго, крем-сир, сир моцарела, огірок, сухарі панко", "300 г", 259, 0, ""],
+  ["Темпура лосось копчений", "Копчений лосось, огірок, крем-сир, солодкий перець, кляр темпурний, окунь копчений, майонез, соус унагі, ікра масаго", "320 г", 261, 0, ""],
+  ["Сяке фурай", "Лосось, авокадо, крем-сир, ікра масаго, айсберг, японський майонез, сухарі панко", "255 г", 252, 0, ""],
+  ["Фурайдо", "Вугор, лосось, японський омлет, крем сир, сухарі панко, огірок, соус кисло-солодкий, японський майонез", "320 г", 274, 0, ""],
+  ["Темпура рол", "Креветка в клярі, ікра лососева, лосось, солодкий перець, японський майонез, салат айсберг, сухарі панко", "300 г", 286, 0, ""]
+ ]}]},
+ { id: "maki", t: "Макі роли", g: [{ items: [
+  ["Сяке макі", "Лосось", "115 г", 129, 0, ""],
+  ["Ебі макі", "Тигрова креветка", "120 г", 129, 0, ""],
+  ["Унагі макі", "Вугор, кунжут, соус унагі", "115 г", 129, 0, ""],
+  ["Макі кунсей", "Копчений лосось, огірок", "115 г", 129, 0, ""],
+  ["Авокадо макі", "Авокадо", "120 г", 104, 0, ""],
+  ["Капа макі", "Огірок, кунжут", "120 г", 104, 0, ""]
+ ]}]},
+ { id: "nabory", t: "Набори", g: [{ items: [
+  ["Набір №1", "Філадельфія з вугром 8 шт|Філадельфія з лососем 8 шт|Філадельфія з креветкою 8 шт", "820 г", 789, 0, ""],
+  ["Набір №2", "Каліфорнія LUX 8 шт|Золотий дракон 4 шт|Червоний дракон 4 шт|Когета з лососем та крабом 8 шт", "840 г", 754, 0, ""],
+  ["Набір №3", "Філадельфія з лососем 4 шт|Філадельфія з вугром 4 шт|Червоний дракон 4 шт|Золотий дракон 4 шт|Куро то широ 8 шт", "810 г", 749, 0, ""],
+  ["Набір №4", "Кані фурай 8 шт|Темпура рол 8 шт|Каліфорнія з креветкою в ікрі 8 шт|Сьогун 8 шт", "1135 г", 1009, 0, ""],
+  ["Набір №5", "Салмон мікс 8 шт|Запечений з окунем та лососем 8 шт|Капрол з вугром 9 шт", "985 г", 779, 0, ""],
+  ["Набір №6", "Філадельфія з лососем 4 шт|Філадельфія з вугром 4 шт|Каліфорнія з лососем в ікрі 4 шт|Каліфорнія з лососем у кунжуті 4 шт", "500 г", 469, 0, ""],
+  ["Набір №7", "Сьогун 8 шт|Кіото лайт 8 шт|Когета з лососем та манго 8 шт|Капрол з окунем і крабом 9 шт|Запечений з окунем та лососем 8 шт", "1640 г", 1319, 0, ""],
+  ["Набір №8", "Гейша 8 шт|Запечений спайсі лосось і краб 9 шт|Дракон 8 шт", "950 г", 677, 0, "new"],
+  ["Набір №9", "Фурайдо 8 шт|Темпура рол 8 шт|Кані фурай 8 шт|Сяке фурай 8 шт", "1175 г", 1009, 0, ""],
+  ["Набір №10", "Філадельфія з лососем 8 шт|Манго-сяке 8 шт|Тунець спайсі 8 шт|Дракон 8 шт", "1210 г", 951, 0, "new"],
+  ["Набір №11", "Капрол з вугром 9 шт|Капрол з окунем і крабом 9 шт|Капрол з лососем і крабом 9 шт", "1190 г", 784, 0, ""]
+ ]}]},
+ { id: "pitsa", t: "Піца 30 см", g: [{ items: [
+  ["Кумамото", "Свинина, бекон, зелена цибуля, гострий соус, кріп, петрушка, сир моцарела", "540 г", 239, 0, "hot"],
+  ["Ранчо", "Яловичина, свинина BBQ, сир моцарела, сир чедер, соус бургер, рукола, перець халапеньо, часниковий соус", "570 г", 221, 0, ""],
+  ["М'ясна LUX (4 м'яса)", "Моцарелла — 100 г, яловичина, свинина BBQ, курка BBQ, бекон, кукурудза, маринована червона цибуля, перець халапеньо, кріп", "490 г", 239, 0, ""],
+  ["Цезар", "Копчена курка, перепелине яйце, помідор, сир моцарела, сир пармезан, лист салату, вершково-сирний соус, соус цезар", "540 г", 238, 0, ""],
+  ["Люксембург", "Соковита яловичина, помідор, цибуля червона, кріп, соус BBQ, сир моцарела", "530 г", 229, 249, ""],
+  ["Гавайська", "Вершково-сирний соус, курка, ананас консервований, сир моцарела", "460 г", 223, 0, ""],
+  ["Парма Парміджано", "Шинка, ковбаски баварські, бекон, салямі, печериці, солодкий перець, сир моцарела, сир пармезан", "570 г", 214, 0, ""],
+  ["Норвезька", "Лосось, сир моцарела, вершково-шпинатний соус, петрушка, лимон", "520 г", 264, 0, ""],
+  ["Вершкова", "Вершково-сирний соус, шинка, курка, печериці, сир моцарела, кріп", "500 г", 210, 0, ""],
+  ["Салямі 4 сира", "Салямі, сир копчений, сир дор блю, сир моцарела, сир пармезан, ананас консервований, вершково-сирний соус", "450 г", 234, 269, ""],
+  ["Де Лонца", "Баварські ковбаски, курка BBQ, салямі, гірчиця, печериці, сир моцарела, сир пармезан, солодкий перець", "550 г", 199, 0, ""],
+  ["Пікантна", "Ковбаски баварські, шинка, курка, кріп, сир моцарела, часниковий соус, кетчуп", "420 г", 184, 0, ""],
+  ["Таорміна", "Креветки тигрові, сир моцарела, вершково-шпинатний соус, морський коктейль", "520 г", 279, 0, ""],
+  ["Луїзіана", "Курка BBQ, ананас консервований, майонез, печериці, сир моцарела", "520 г", 209, 0, ""],
+  ["Баварська", "Салямі, баварські ковбаски, сир пармезан, сир моцарела", "500 г", 193, 219, ""],
+  ["Кваттро Формаджі («4 сири»)", "Сир моцарела, сир дор блю, сир чедер, сир пармезан, свіжі томати", "480 г", 214, 0, ""],
+  ["Дюшес", "Сир моцарела, сир дор блю, сир копчений, сир пармезан, груша, кедровий горіх, медово-гірчичний соус, вершково-сирний соус", "530 г", 249, 271, ""],
+  ["Бургер з куркою та беконом", "Курка BBQ, бекон, цибуля маринована, сирний соус, бургер соус, сир моцарела", "470 г", 212, 0, ""],
+  ["Пепероні", "Соус марінара, сир моцарела, салямі, свіжі томати", "480 г", 194, 0, ""],
+  ["Маргарита", "Соус марінара, томати, сир моцарела", "400 г", 139, 0, ""],
+  ["Карбонара", "Шинка, бекон, червона цибуля, печериці, сир моцарела", "570 г", 207, 0, ""]
+ ]}]},
+ { id: "sety", t: "Сети", g: [{ items: [
+  ["Чікен сет", "Піца «Поло аль фунги»|Картопля фрі|Кока-кола 500 мл, 2 шт|Стріпси курячі з рисовими чіпсами|Соус в асортименті — 2 порції", "", 399, 0, ""],
+  ["Чіз сет", "Піца «Салямі 4 сира»|Сирні палички|Сирний соус|Кока-кола 500 мл, 1 шт", "", 359, 0, ""]
+ ]}]},
+ { id: "lokshyna", t: "Локшина WOK", g: [
+  { t: "Пшенична локшина", note: "Ріпчаста цибуля, кунжут, перець солодкий, морква, стручкова квасоля, печериці, норі, часник, кунжутна олія.", items: [
+   ["З креветкою", "", "400 г", 234, 0, ""],
+   ["З морепродуктами", "", "400 г", 209, 0, ""],
+   ["З куркою", "", "400 г", 189, 0, ""],
+   ["Зі свининою", "", "400 г", 189, 0, ""],
+   ["З куркою у вершковому соусі", "Курка, печериці, перець солодкий, вершки, часник, соус соєвий, соус тонкацу", "300 г", 190, 0, ""]
+  ]},
+  { t: "Рисова локшина", note: "Ріпчаста цибуля, кунжут, перець солодкий, морква, стручкова квасоля, печериці, часник, кунжутна олія.", items: [
+   ["З креветкою", "", "400 г", 244, 0, ""],
+   ["З морепродуктами", "", "400 г", 219, 0, ""],
+   ["З куркою", "", "400 г", 199, 0, ""],
+   ["Зі свининою", "", "400 г", 199, 0, ""]
+  ]}
+ ]},
+ { id: "myasni", t: "М'ясні страви WOK", g: [{ items: [
+  ["Курка в кисло-солодкому соусі", "Курка, перець солодкий, цибуля, стручкова квасоля, цибуля порей, морква, кунжут", "250 г", 199, 227, ""],
+  ["Запечатане курчатко", "", "250 г", 209, 0, ""],
+  ["Рис паровий", "Рис, кунжут, норі", "150 г", 59, 0, ""]
+ ]}]},
+ { id: "salaty", t: "Салати", g: [{ items: [
+  ["Цезар", "Курка, листя салату, айсберг, помідор, сухарі, яйце перепелине, сир пармезан, бекон, соус «Цезар»", "240 г", 209, 0, ""],
+  ["Салат хіяші", "Хіяші вакаме з горіховим соусом", "100 г / 30 г", 125, 0, ""],
+  ["Салат з лососем і креветкою", "Смажений лосось, смажена креветка, авокадо, лист салату, рукола, помідор чері, лимон, медово-гірчична заправка", "220 г", 259, 0, ""],
+  ["Цезар з креветкою", "Креветка, листя салату, айсберг, помідор, сухарі, яйце перепелине, сир пармезан, соус «Цезар»", "250 г", 234, 259, ""]
+ ]}]},
+ { id: "supy", t: "Супи", g: [{ items: [
+  ["Місо суп з лососем", "Лосось, гриби шиітаки, сир тофу, вакаме, кунжут, цибуля порей, ікра лососева", "320 г", 164, 0, ""],
+  ["Місо суп класичний", "Гриби шиітаки, сир тофу, вакаме, кунжут, цибуля порей", "300 г", 129, 0, ""],
+  ["Місо суп з морепродуктами", "Морепродукти, лосось, гриби шиітаки, сир тофу, вакаме, кунжут, олія кунжутна, цибуля порей", "320 г", 164, 0, ""],
+  ["Супчик з куркою та локшиною", "Курка, локшина пшенична, морква, вершкове масло, кріп", "300 г", 129, 0, ""],
+  ["Супчик морський з локшиною", "Морський коктейль, лосось, водорості вакаме, локшина пшенична, цибуля порей, кунжут", "300 г", 150, 0, ""],
+  ["Коржик з часником та сиром", "", "170 г", 74, 0, ""]
+ ]}]},
+ { id: "zakusky", t: "Закуски", g: [{ items: [
+  ["Цибулеві кільця", "Смажені цибулеві кільця в клярі", "100 г", 144, 0, ""],
+  ["Кільця кальмара", "Смажені кільця кальмара у паніровці", "130 г", 168, 0, ""],
+  ["Гьодзе", "Японські пельмені", "130 г", 168, 0, ""],
+  ["Стріпси курячі з рис. чіпсами", "", "160 г", 164, 184, ""],
+  ["Сирні палички з рис. чіпсами", "", "160 г", 149, 0, ""],
+  ["Картопля фрі", "", "150 г", 109, 0, ""],
+  ["Рисові чіпси", "", "30 г", 59, 0, ""]
+ ]}]},
+ { id: "soysy", t: "Соуси", g: [{ items: [
+  ["Соус часниковий", "", "30 г", 14, 0, ""],
+  ["Соус сирний", "", "30 г", 19, 0, ""],
+  ["Соус кисло-солодкий", "", "30 г", 24, 0, ""],
+  ["Соус кетчуп", "", "30 г", 14, 0, ""],
+  ["BBQ", "", "30 г", 14, 0, ""]
+ ]}]}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Фото вимкнено. Щоб повернути, заповніть PH: { firmovi: "f", zapecheni: "z", smazheni: "s", maki: "m", nabory: "n", pitsa: "p", sety: "c" } (файли img/<буква><номер>.jpg). */
+const PH = {};
+
+const itemHTML = ([n, ing, w, p, old, tag], sec, i) => {
+  const photo = PH[sec] ? `<div class="ph"><img src="img/${PH[sec]}${i + 1}.jpg" alt="${esc(n)}" loading="lazy" decoding="async"></div>` : "";
+  const lines = ing ? ing.split("|").map(l => `<p class="ing">${esc(l)}</p>`).join("") : "";
+  const badge = tag === "new" ? `<span class="tag">NEW</span>` : tag === "hot" ? `<span class="tag hot">ГОСТРА</span>` : "";
+  return `<article class="item" data-q="${esc((n + " " + ing).toLowerCase())}">
+    ${photo}
+    <div class="row">
+      <div class="txt"><h3 class="name">${esc(n)}${badge}</h3>${lines}${w ? `<span class="wt">${esc(w)}</span>` : ""}</div>
+      <div class="price">${old ? `<s>${old}</s>` : ""}<b>${p}<small>грн</small></b></div>
+    </div>
+  </article>`;
+};
+
+const menuEl = document.getElementById("menu");
+menuEl.innerHTML = MENU.map(s => `
+  <section class="sec" id="${s.id}">
+    <div class="band"><div class="wrap"><h2>${esc(s.t)}</h2></div></div>
+    <div class="wrap">${s.g.map(g => `
+      <div class="grp">
+        ${g.t ? `<h3 class="gt">${esc(g.t)}</h3>` : ""}
+        ${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ""}
+        <div class="items">${g.items.map((it, i) => itemHTML(it, s.id, i)).join("")}</div>
+      </div>`).join("")}
+    </div>
+  </section>`).join("");
+
+const tabsEl = document.getElementById("tabs");
+tabsEl.innerHTML = MENU.map(s => `<button type="button" class="chip" data-id="${s.id}">${esc(s.t.replace(" 30 см", ""))}</button>`).join("");
+
+const bar = document.getElementById("bar");
+const setOffset = () => document.documentElement.style.setProperty("--hh", (bar.offsetHeight + 8) + "px");
+setOffset();
+window.addEventListener("resize", setOffset);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(setOffset);
+
+tabsEl.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (b) document.getElementById(b.dataset.id).scrollIntoView({ block: "start" });
+});
+
+const chips = [...tabsEl.children];
+let activeId = null;
+const spy = () => {
+  const limit = bar.offsetHeight + 24;
+  let cur = null;
+  for (const s of MENU) {
+    const el = document.getElementById(s.id);
+    if (!el.hidden && el.getBoundingClientRect().top <= limit) cur = s.id;
+  }
+  if (cur === activeId) return;
+  activeId = cur;
+  chips.forEach(c => {
+    const on = c.dataset.id === cur;
+    on ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current");
+    if (on) tabsEl.scrollTo({ left: c.offsetLeft - (tabsEl.clientWidth - c.clientWidth) / 2, behavior: "smooth" });
+  });
+};
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { ticking = false; spy(); });
+}, { passive: true });
+spy();
+
+const input = document.getElementById("q");
+const none = document.getElementById("none");
+if (input) input.addEventListener("input", () => {
+  const q = input.value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll(".sec").forEach(sec => {
+    let secCount = 0;
+    sec.querySelectorAll(".grp").forEach(grp => {
+      let n = 0;
+      grp.querySelectorAll(".item").forEach(it => {
+        const show = !q || it.dataset.q.includes(q);
+        it.hidden = !show;
+        if (show) n++;
+      });
+      grp.hidden = n === 0;
+      secCount += n;
+    });
+    sec.hidden = secCount === 0;
+    total += secCount;
+    tabsEl.querySelector(`[data-id="${sec.id}"]`).hidden = secCount === 0;
+  });
+  none.hidden = total !== 0;
+  activeId = null;
+  setOffset();
+  spy();
+});
+</script>
+</body>
+</html>
